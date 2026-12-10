@@ -127,7 +127,7 @@ Pen.prototype.o=function(x,y,rad,col){for(let yy=-rad;yy<=rad;yy++){const hw=Mat
 // ============ INPUT ============
 let HERO='mimi';const HD=()=>DEF[HERO];
 const HERO_SWAP=[['Gouvernante générale du Grand Hôtel 3000. Tailleur repassé, pulvérisateur de R2 chargé.','Serveur du petit-déjeuner au Grand Hôtel 3000. Gilet repassé, cafetière brûlante.'],
- ['c\'est moi qui fais le ménage','c\'est moi qui fais le service'],['La gouvernante','Le serveur'],['la gouvernante','le serveur'],['RENVOYÉE','RENVOYÉ'],['renvoyée','renvoyé']];
+ ['c\'est moi qui fais le ménage','c\'est moi qui fais le service'],['La gouvernante','Le serveur'],['la gouvernante','le serveur'],['RENVOYÉE','RENVOYÉ'],['renvoyée','renvoyé'],['MA BELLE','MON BEAU'],['ma belle','mon beau'],['VIRÉE','VIRÉ'],['virée','viré']];
 function heroTxt(t){if(HERO==='mimi')return t;for(const[a,b]of HERO_SWAP)t=t.split(a).join(b);return t;}
 const MIMI_CRIS=['MANGE TES MORTS !','VA TE FAIRE CUIRE LE CUL !','ON FAIT PAS CHIER LA GOUVERNANTE !'];
 const KN=['left','right','up','down','attack','jump','special','start','mute'];
@@ -234,6 +234,8 @@ function cafetiere(p,el,ha){const x=ha[0],y=ha[1];p.r(x-3,y,1,5,'#15121a');p.r(x
 function spray(p,el,ha){const x=ha[0],y=ha[1];p.r(x-2,y-1,5,8,'#ff4f8f');p.r(x-1,y,1,6,'#ffc2d8');p.r(x-2,y+2,5,3,'#f7f3ea');p.r(x-1,y+3,1,1,'#1f2440');p.r(x+1,y+3,1,1,'#1f2440');
  p.r(x-2,y+6,5,1,'#c23a73');p.r(x-1,y-4,4,3,'#e6e8f0');p.r(x-2,y-3,1,2,'#b8bccb');p.r(x+3,y-4,3,1,'#9aa0b4');p.r(x+2,y-2,1,3,'#9aa0b4');}
 function briefcase(p,el,ha){p.r(ha[0]-3,ha[1]+1,8,6,'#6b3d1f');p.r(ha[0]-3,ha[1]+1,8,1,'#8f5a2f');p.r(ha[0]-1,ha[1],3,1,'#2a1a0e');p.r(ha[0]+1,ha[1]+3,1,1,'#e3b94c');}
+function sacmain(p,el,ha){let dx=ha[0]-el[0],dy=ha[1]-el[1];const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;const b=[ha[0]+dx*7,ha[1]+dy*7];
+ p.l(ha,b,.8,'#f2c33f');p.r(b[0]-4,b[1]-1,9,7,'#ff3d9a');p.r(b[0]-4,b[1]-1,9,1,'#ff8ad0');p.r(b[0]-4,b[1]+5,9,1,'#a8105a');p.r(b[0]-1,b[1]+1,3,2,'#f2c33f');p.r(b[0]-3,b[1]+2,1,1,'#fff2b0');p.r(b[0]+3,b[1]+3,1,1,'#fff2b0');}
 function cane(p,el,ha){let dx=ha[0]-el[0],dy=ha[1]-el[1];const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;
  p.l([ha[0]-dx*1,ha[1]-dy*1],[ha[0]+dx*15,ha[1]+dy*15],1.6,'#15121a');p.l([ha[0]+dx*2,ha[1]+dy*2],[ha[0]+dx*14,ha[1]+dy*14],.6,'#4a4458');
  p.o(ha[0]-dx*3,ha[1]-dy*3,2,'#f2c33f');p.r(ha[0]-dx*3-1,ha[1]-dy*3-1,1,1,'#fff2a0');p.r(ha[0]+dx*15-1,ha[1]+dy*15-1,2,2,'#f2c33f');}
@@ -264,9 +266,15 @@ const DEF={
  vip:{name:'CLIENTE VIP',hp:9999,team:'n',speed:.45,w:12,skin:'#f0c8a8',skinD:'#d0a080',sleeve:'#efe4f2',top:'#efe4f2',legU:'#2a2030',legL:'#2a2030',shoe:'#c21f5a',hand:'#f0c8a8',
   head2(p,P){const[hx,hy]=P.head;p.r(hx-4,hy-6,8,3,'#e8c25a');p.r(hx-5,hy-4,2,7,'#e8c25a');p.r(hx-8,hy-7,16,2,'#e06aa8');p.r(hx-4,hy-11,9,4,'#e06aa8');p.r(hx-4,hy-8,9,1,'#7a2a55');p.r(hx,hy-2,5,2,'#111');p.r(hx+1,hy+2,2,1,'#d0306a');},
   torsoX(p,P,cx,top,bot){p.r(cx-7,top-1,14,3,'#ffffff');p.r(cx-6,bot-2,12,8,'#efe4f2');p.r(cx-7,bot+5,14,2,'#ffffff');p.r(cx-6,top+6,1,1,'#d8c8e0');p.r(cx+3,top+9,1,1,'#d8c8e0');}},
- boss:{quips:['VOUS ÊTES RENVOYÉE !','PAS DE COURSE DANS MON HALL !','LE CLIENT EST ROI !','ET MES ÉTOILES ?!','HEURES SUP NON PAYÉES !','QUELLE INSOLENCE !'],quipCol:'#ffd34d',name:'M. EDMOND, DIRECTEUR',hp:420,team:'e',sc:1.35,tw:7,speed:.7,dmg:17,reach:32,wind:22,hit:9,adur:28,atkPose:'swing',kd:true,pts:3000,w:20,skin:'#efc09a',skinD:'#c9946c',sleeve:'#5b2147',top:'#5b2147',legU:'#3d1530',legL:'#3d1530',shoe:'#0f0a12',weapon:cane,boss:true,
-  head2(p,P){const[hx,hy]=P.head;p.r(hx-4,hy-5,2,4,'#cfcfd6');p.r(hx-4,hy-6,7,1,'#f7d6b8');p.r(hx+1,hy-2,2,1,'#3a2a2a');p.r(hx+1,hy-1,1,1,'#151018');p.r(hx-1,hy+1,7,2,'#e0e0e8');p.r(hx+4,hy+2,2,1,'#e0e0e8');p.r(hx+3,hy-3,2,2,'#f2c33f');},
-  torsoX(p,P,cx,top,bot){p.r(cx-2,top,6,bot-top,'#f2c33f');p.r(cx,top,2,4,'#f4f1ea');p.r(cx,top+3,2,6,'#2a0f20');p.r(cx-7,bot-3,14,2,'#3d1530');p.r(cx+3,top+2,2,2,'#ff3d7f');}}
+ boss:{quips:['T\'ES VIRÉE, MA BELLE !','TU M\'AS VUE OU QUOI ?!','OH FADA !','ARRÊTE DE TE LA RACONTER !','J\'AI PAS FAIT MES ONGLES POUR ÇA !','C\'EST MOI LA PATRONNE !'],quipCol:'#ff8ad0',callTxt:'LES MINOTS, À MOI !',name:'VÉRONIQUE, LA REINE DU HALL',hp:420,team:'e',sc:1.35,tw:7,speed:.7,dmg:17,reach:32,wind:22,hit:9,adur:28,atkPose:'swing',kd:true,pts:3000,w:20,skin:'#d9946a',skinD:'#b06c44',sleeve:'#d99a32',top:'#d99a32',legU:'#ff3d9a',legL:'#ff3d9a',shoe:'#f2c33f',weapon:sacmain,boss:true,
+  behind(p,P){const[hx,hy]=P.head;p.o(hx-2,hy-7,6,'#f4dc78');p.o(hx-5,hy-2,4,'#f4dc78');p.r(hx-8,hy-3,5,12,'#f4dc78');p.r(hx-8,hy+6,4,3,'#e8c45a');p.r(hx-6,hy-10,3,2,'#c89a3a');},
+  head2(p,P){const[hx,hy]=P.head;p.r(hx-5,hy-9,11,4,'#f4dc78');p.r(hx-3,hy-11,7,2,'#f4dc78');p.r(hx-5,hy-5,3,6,'#f4dc78');p.r(hx-2,hy-10,3,1,'#fff2b0');
+   p.r(hx-1,hy-8,7,2,'#15121a');p.r(hx+1,hy-8,1,1,'#ff5fb0');p.r(hx+4,hy-8,1,1,'#ff5fb0');
+   p.r(hx,hy-3,4,1,'#3a2a2a');p.r(hx+1,hy-2,3,1,'#4fa8ff');p.r(hx+2,hy-1,1,1,'#151018');p.r(hx+3,hy-1,1,1,'#fbf8f0');
+   p.r(hx+1,hy+2,4,1,'#ff2d8a');p.r(hx+2,hy+3,2,1,'#c8106a');p.r(hx+3,hy,1,1,'#e87a8a');
+   p.o(hx-2,hy+3,2,'#f2c33f');p.o(hx-2,hy+3,1,'#d9946a');}, 
+  torsoX(p,P,cx,top,bot){const sp=[[-4,2],[1,1],[-1,5],[3,6],[-5,8],[0,9],[4,3],[-3,11],[2,12]];for(const[a,b]of sp)if(top+b<bot)p.r(cx+a,top+b,2,1,'#5a3010');
+   p.r(cx-1,top,4,2,'#d9946a');p.r(cx-2,top+2,6,1,'#f2c33f');p.r(cx+1,top+3,1,1,'#f2c33f');p.r(cx-6,bot-2,13,2,'#15121a');p.r(cx,bot-2,2,2,'#f2c33f');}}
 };
 function towel(p,el,ha){let dx=ha[0]-el[0],dy=ha[1]-el[1];const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;const e=[ha[0]+dx*10,ha[1]+dy*10];p.l(ha,e,2.5,'#fbf8f0');p.l([ha[0]+dx*4,ha[1]+dy*4],[ha[0]+dx*6,ha[1]+dy*6],2.5,'#7fb8d8');}
 function mop(p,el,ha){let dx=ha[0]-el[0],dy=ha[1]-el[1];const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;const nx=-dy,ny=dx;
@@ -711,7 +719,7 @@ function mkF(type,x,y){const d=DEF[type];return{type,d,x,y,z:0,vx:0,vz:0,f:-1,st
 const MAPL=[
  {n:'LES CUISINES',fl:'-2',fn:'SOUS-SOL 2',lv:5,tx:'Commis râleurs, casseroles qui glissent et carrelage mouillé. Boss : chef Gaston, l\'étoile filante.'},
  {n:'LE PARKING',fl:'-1',fn:'SOUS-SOL',lv:3,tx:'Rats, tire-au-flanc en pause clope et voitures garées. Boss : Dédé, le roi de la pause.'},
- {n:'LE HALL',fl:'0',fn:'REZ-DE-CHAUSSÉE',lv:0,tx:'Accueil, valises qui roulent et clients odieux. Boss : M. Edmond, le directeur.'},
+ {n:'LE HALL',fl:'0',fn:'REZ-DE-CHAUSSÉE',lv:0,tx:'Accueil, valises qui roulent et clients odieux. Boss : Véronique, la reine du hall.'},
  {n:'LE PETIT-DÉJEUNER',fl:'1',fn:'1ER ÉTAGE',lv:2,tx:'Pique-assiettes, oranges qui roulent et buffet dévasté. Boss : le Baron du buffet.'},
  {n:'LES SALONS DE SÉMINAIRE',btn:'LES SÉMINAIRES',fl:'2',fn:'2E ÉTAGE',lv:4,tx:'Consultants survoltés, chaises à roulettes et pause-café. Boss : le gourou du management.'},
  {n:'LE COULOIR DU 3E',fl:'3',fn:'3E ÉTAGE',lv:1,tx:'Femmes de chambre rebelles et chariots de linge lancés. Boss : Josiane, la doyenne aigrie.'}];
@@ -735,7 +743,7 @@ function say(lines,then){lines=lines.map(([w,t])=>[w==='MIMI'?HD().name:w,heroTx
 const INTRO=[['MIMI','Gouvernante générale du Grand Hôtel 3000. Tailleur repassé, pulvérisateur de R2 chargé.'],['MIMI','Et voilà que le hall est envahi de clients odieux... On va faire briller tout ça !']];
 const INTRO2=[['MIMI','Troisième étage. Chariots abandonnés, poubelles qui débordent, plateaux par terre... Mesdames, c\'est quoi ce chantier ?'],['FEMME DE CHAMBRE','Oh, la gouvernante ! Les filles, on va lui montrer comment on fait le ménage ici.'],['MIMI','Et pas touche aux clients dans le couloir. Eux, ils sont gentils.']];
 const BOSS2=[['JOSIANE','Pfff... Trente ans que je fais les chambres, et voilà la gouvernante qui vient me déranger pendant ma pause.'],['MIMI','Ta pause dure depuis 8 heures ce matin, Josiane. Les lits ne sont pas faits.'],['JOSIANE','Les lits, ils attendront ! J\'ai mal au dos... mais pour te passer un coup de serpillière, j\'ai encore de l\'énergie !']];
-const BOSS_IN=[['M. EDMOND','Qui ose mettre la pagaille dans MON hall ?'],['MIMI','La gouvernante. Et dans cet hôtel, c\'est moi qui fais le ménage.'],['M. EDMOND','Vous êtes renvoyée ! Grooms, à moi !']];
+const BOSS_IN=[['VÉRONIQUE','Oh ! Qui c\'est qui met le bazar dans MON hall ? Tu m\'as vue, là ?'],['MIMI','La gouvernante. Et dans cet hôtel, c\'est moi qui fais le ménage.'],['VÉRONIQUE','Arrête de te la raconter, ma belle, t\'es virée ! Les minots, à moi !']];
 const INTRO3=[['MIMI','Huit heures, le grand rush du petit-déjeuner. Le buffet ressemble déjà à un champ de bataille...'],['PIQUE-ASSIETTE','C\'est à volonté, ma p\'tite dame ! On en prend pour toute la semaine !'],['MIMI','À volonté, pas à emporter. Reposez-moi ces viennoiseries. Et on laisse les familles déjeuner tranquilles.']];
 const BOSS3=[['LE BARON','Qui ose s\'interposer entre moi et le buffet ?'],['MIMI','La gouvernante. Le service s\'arrête à 10 heures, monsieur le Baron.'],['LE BARON','C\'EST À VOLONTÉ, NON ?! Mes neveux, à table !']];
 const INTRO4=[['MIMI','Le parking du sous-sol. Ça sent le pneu, la clope... et les heures sup jamais faites.'],['VOITURIER','Oh, la gouvernante descend au parking ? On est en pause, là. Une pause de trois heures.'],['MIMI','La pause est finie, les gars. Pas touche aux clients qui récupèrent leur voiture. Et gare aux rats !']];
@@ -745,7 +753,7 @@ const BOSS5=[['LE GOUROU','Bienvenue dans ma masterclass ! Ici, on transforme le
 const INTRO6=[['MIMI','Les cuisines. Ça crie, ça claque, et le carrelage est trempé. Attention où je mets les pieds...'],['COMMIS','Encore quelqu\'un du service ? Ici c\'est NOTRE cuisine. On n\'aime pas les visites.'],['MIMI','Je viens remettre de l\'ordre. Et laissez tranquilles le livreur et l\'inspectrice de l\'hygiène.']];
 const BOSS6=[['CHEF GASTON','HORS DE MA CUISINE ! Personne ne touche à mes fourneaux.'],['MIMI','Chef, vos commis tapent sur tout le monde et la plonge déborde jusqu\'au parking.'],['CHEF GASTON','VOUS ÊTES DES NULS ! MON TALENT EST EXCEPTIONNEL !']];
 const LEVELS=[
- {name:'NIVEAU 1 : LE HALL',build:buildBG,music:'hall',chands:true,bags:['cabine','cabine','grande','malle','rose'],boss:'boss',intro:INTRO,bossIn:BOSS_IN,clear:'HALL NETTOYÉ !',koTxt:'Le directeur est mis à la porte',nice:['vip','gentil','touriste'],
+ {name:'NIVEAU 1 : LE HALL',build:buildBG,music:'hall',chands:true,bags:['cabine','cabine','grande','malle','rose'],boss:'boss',intro:INTRO,bossIn:BOSS_IN,clear:'HALL NETTOYÉ !',koTxt:'Véronique s\'est cassé un ongle',nice:['vip','gentil','touriste'],
   signs:[[601,30,'RÉCEPTION','#ffd34d'],[1500,22,'ASCENSEURS','#ffffff'],[2220,96,'HÔTEL 3000','#ffd34d']],
   waves:[{at:110,l:['client','furieux','client']},{at:420,l:['client','furieux','client','furieux']},{at:760,l:['furieux','client','furieux','client','furieux']},{at:1100,l:['client','furieux','furieux','client','furieux','client']},{at:1440,l:['furieux','client','furieux','client','furieux','client']},{at:1760,l:['furieux','furieux','client','client','furieux','client','furieux']}],
   props:[[300,120,'plante','croissant'],[560,166,'valise','cafe'],[820,120,'plante','club'],[1060,164,'valise','croissant'],[1300,122,'plante','cafe'],[1450,166,'valise','passe'],[1700,120,'plante','club'],[1880,164,'valise','coeur'],[2150,162,'valise','club']]},
@@ -1095,7 +1103,7 @@ function render(){
   if(tick%60<40)T(document.body.classList.contains('touch')?'TOUCHE COUP POUR JOUER':'APPUIE SUR ENTRÉE',480,300,16,'#ffd34d','center');
   T('RECORD  '+scores[0].n+'  '+scores[0].s,480,345,16,'#8fdcff','center');
   T('Le hall, les étages... tout l\'hôtel a besoin d\'un grand ménage.',480,470,8,'#ffffff','center');
-  T('M. EDMOND',760,522,8,'#ffd34d','center');T('JOSIANE',880,522,8,'#ffd34d','center');return;}
+  T('VERONIQUE',760,522,8,'#ffd34d','center');T('JOSIANE',880,522,8,'#ffd34d','center');return;}
  if(scene==='map'){drawMap();return;}
  if(scene==='select'){if(!titleBuilt){buildTitle();titleBuilt=true;}g.setTransform(1,0,0,1,0,0);g.drawImage(TITLE,0,0);present();X.fillStyle='rgba(8,4,20,.72)';X.fillRect(0,0,960,540);
   T('CHOISIS TON PERSONNAGE',480,34,16,'#ffd34d','center');
@@ -1112,7 +1120,7 @@ function render(){
  if(scene==='dialog'&&G.dlg){const D=G.dlg,[who,txt]=D.lines[D.i];panel(24,372,912,150);
   const isM=who===HD().name;X.fillStyle=isM?HD().pc[1]:'#3a1430';X.fillRect(42,390,114,114);
   g.clearRect(0,0,VW,VH);if(isM){const pg=g.createLinearGradient(0,0,0,40);pg.addColorStop(0,HD().pc[0]);pg.addColorStop(1,HD().pc[1]);g.fillStyle=pg;g.fillRect(0,0,38,38);g.save();g.beginPath();g.rect(0,0,38,38);g.clip();drawPortraitBig(g);g.restore();}
-  else{g.fillStyle='#3a1430';g.fillRect(0,0,38,38);drawBossPortrait(g,DEF[{'M. EDMOND':'boss','JOSIANE':'josiane','FEMME DE CHAMBRE':'fdc1','LE BARON':'baron','PIQUE-ASSIETTE':'pique','DÉDÉ':'dede','VOITURIER':'voiturier','LE GOUROU':'gourou','CONSULTANT':'consultant','CHEF GASTON':'gaston','COMMIS':'commis'}[who]||'boss']);}
+  else{g.fillStyle='#3a1430';g.fillRect(0,0,38,38);drawBossPortrait(g,DEF[{'VÉRONIQUE':'boss','JOSIANE':'josiane','FEMME DE CHAMBRE':'fdc1','LE BARON':'baron','PIQUE-ASSIETTE':'pique','DÉDÉ':'dede','VOITURIER':'voiturier','LE GOUROU':'gourou','CONSULTANT':'consultant','CHEF GASTON':'gaston','COMMIS':'commis'}[who]||'boss']);}
   X.drawImage(off,0,0,38,38,42,390,114,114);
   T(who,180,392,16,isM?HD().pc[0]:'#ffd34d');const s=txt.slice(0,Math.floor(D.ch));wrap(s,180,428,16,'#ffffff',720);
   if(D.ch>=txt.length&&tick%40<25)T('▶',900,490,16,'#ffd34d');}
@@ -1141,7 +1149,7 @@ function wrap(s,x,y,size,col,maxW){X.font=size+'px '+FONT;const words=s.split(' 
 function drawPortraitBig(c){const d=HD(),P=pose({d,t:0,at:0,st:'idle'});P.head=[1,-33];const p=new Pen(c,19,113,1,3);
  p.r(-8,-27,17,9,d.top);p.r(-3,-27,7,2,d.collar||'#f4f1ea');p.r(2,-24,3,2,d.pc[0]);if(d.behind)d.behind(p,P);const[hx,hy]=P.head;p.r(hx-1.5,hy+4,3,2,d.skinD);p.r(hx-4,hy-5,8,9,d.skin);p.r(hx-4,hy-5,1,9,d.skinD);d.head2(p,P);}
 function drawBossPortrait(c,d){const P=pose({d,t:0,at:0,st:'idle'});P.head=[1,-33];const p=new Pen(c,19,113,1,3);
- p.r(-8,-27,17,9,d.top);if(d===DEF.boss){p.r(-2,-27,5,9,'#f2c33f');p.r(0,-27,2,6,'#2a0f20');}else{p.r(-3,-27,7,2,'#fbf8f0');p.r(-2,-25,6,7,'#fbf8f0');}if(d.behind)d.behind(p,P);const[hx,hy]=P.head;p.r(hx-1.5,hy+4,3,2,d.skinD);p.r(hx-4,hy-5,8,9,d.skin);p.r(hx-4,hy-5,1,9,d.skinD);d.head2(p,P);}
+ p.r(-8,-27,17,9,d.top);if(d===DEF.boss){p.r(-2,-27,5,2,'#d9946a');p.r(-3,-25,7,1,'#f2c33f');p.r(-6,-23,2,1,'#5a3010');p.r(3,-22,2,1,'#5a3010');p.r(-1,-20,2,1,'#5a3010');p.r(5,-25,2,1,'#5a3010');}else{p.r(-3,-27,7,2,'#fbf8f0');p.r(-2,-25,6,7,'#fbf8f0');}if(d.behind)d.behind(p,P);const[hx,hy]=P.head;p.r(hx-1.5,hy+4,3,2,d.skinD);p.r(hx-4,hy-5,8,9,d.skin);p.r(hx-4,hy-5,1,9,d.skinD);d.head2(p,P);}
 const BIG=mk(128,128),bgc=BIG.getContext('2d');
 function bigFig(e,k,cx,feetY){g.clearRect(0,0,VW,VH);drawFig(e,64,118);X.drawImage(off,0,0,128,128,Math.round(cx-64*k),Math.round(feetY-118*k),128*k,128*k);}
 const TITLE=mk(VW,VH),TWINK=[];let titleBuilt=false;
