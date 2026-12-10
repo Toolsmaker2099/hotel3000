@@ -4,9 +4,11 @@ Beat 'em up en pixel art dans un grand hôtel des années 50 sur le Vieux-Port.
 Mimi, gouvernante armée d'un pulvérisateur de R2, remet de l'ordre dans l'hôtel.
 
 - **Niveau 1, le hall** : clients odieux et touristes furieux à frapper, clients gentils à épargner (cœur vert), valises roulantes, boss M. Edmond, le directeur.
-- **Niveau 2, le couloir du 3e** : femmes de chambre rebelles qui sortent des chambres, chariots, poubelles et plateaux, clients en peignoir à épargner, boss Josiane, la doyenne aigrie et fainéante.
+- **Niveau 2, le couloir du 3e** : femmes de chambre rebelles, chariots de linge lancés, clients en peignoir à épargner, boss Josiane, la doyenne aigrie et fainéante.
+- **Niveau 3, le petit-déjeuner** : pique-assiettes et goinfres pressés, oranges qui roulent, familles et jeunes mariés à épargner, boss le Baron du buffet.
+- **Niveau 4, le parking** : voituriers et plongeurs en pause clope, rats, clients qui récupèrent leur voiture, boss Dédé, le roi de la pause.
 
-Après l'écran d'accueil, le plan de l'hôtel permet de choisir son étage. Les niveaux 1 et 2 sont ouverts dès le début ; chaque niveau terminé débloque le suivant (la progression est gardée dans le navigateur). Les cuisines, la salle de bal, le spa et le toit-terrasse sont en travaux.
+Après l'écran d'accueil, la platine de l'ascenseur permet de choisir son étage. Tous les niveaux sont ouverts pour l'instant.
 
 ## Jouer
 
