@@ -1,7 +1,7 @@
 # Hôtel 3000
 
 Beat 'em up en pixel art dans un grand hôtel des années 50 sur le Vieux-Port.
-Mimi, gouvernante armée d'un pulvérisateur de R2, remet de l'ordre dans l'hôtel.
+Deux personnages au choix, avec les mêmes coups : Mimi, gouvernante armée d'un pulvérisateur de R2, et Melbourne, serveur du petit-déjeuner armé d'une cafetière brûlante.
 
 - **Niveau 1, le hall** : clients odieux et touristes furieux à frapper, clients gentils à épargner (cœur vert), valises roulantes, boss M. Edmond, le directeur.
 - **Niveau 2, le couloir du 3e** : femmes de chambre rebelles, chariots de linge lancés, clients en peignoir à épargner, boss Josiane, la doyenne aigrie et fainéante.
