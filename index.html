@@ -253,8 +253,11 @@ const DEF={
   torsoX(p,P,cx,top,bot){p.r(cx+1,top+2,1,1,'#f2c33f');p.r(cx+1,top+5,1,1,'#f2c33f');p.r(cx+1,top+8,1,1,'#f2c33f');p.r(cx-5,top,10,1,'#f2c33f');}},
  melbourne:{role:'SERVEUR DU PETIT-DÉJ',desc:'Cafetière brûlante et nœud papillon rouge.',pc:['#ffd34d','#7a4a10'],cris:['MANGE TES MORTS !','VA TE FAIRE CUIRE LE CUL !','ON FAIT PAS CHIER LE SERVEUR !'],fx:'cafe',
   name:'MELBOURNE',hp:100,team:'p',w:12,skin:'#5a3220',skinD:'#3e2214',sleeve:'#fbf8f0',arm:'#fbf8f0',hand:'#5a3220',top:'#15121a',legU:'#1f1e2c',legL:'#1f1e2c',shoe:'#15121a',shoeD:'#d9b157',weapon:cafetiere,
-  head2(p,P){const[hx,hy]=P.head;p.r(hx-4,hy-7,9,3,'#120a08');p.r(hx-4,hy-4,1,3,'#120a08');p.r(hx-4,hy-7,9,1,'#2a1a14');
-   p.r(hx+1,hy-1,2,2,'#fff');p.r(hx+2,hy-1,1,2,'#120a08');p.r(hx+1,hy-2,3,1,'#120a08');p.r(hx-1,hy+2,6,2,'#120a08');p.r(hx+2,hy+2,2,1,'#e0a090');},
+  behind(p,P){const[hx,hy]=P.head;for(let k=0;k<3;k++){p.r(hx-6,hy-4+k*2,2,1,'#120a08');p.r(hx-7,hy-3+k*2,1,1,'#2a1a14');}},
+  head2(p,P){const[hx,hy]=P.head;p.r(hx-5,hy-8,10,1,'#120a08');
+   for(const[y,x0,x1]of[[hy-7,hx-5,hx+5],[hy-5,hx-5,hx+4],[hy-3,hx-5,hx-1]]){p.r(x0,y,x1-x0,1,'#120a08');for(let x=x0+((y&1)?1:0);x<x1;x+=2)p.r(x,y,1,1,'#3a2216');p.r(x0,y+1,x1-x0,1,'#4a2a18');}
+   p.r(hx-5,hy-2,1,2,'#120a08');
+   p.r(hx+1,hy-1,2,2,'#fff');p.r(hx+2,hy-1,1,2,'#120a08');p.r(hx+1,hy-2,3,1,'#120a08');p.r(hx+2,hy+2,2,1,'#a8564a');},
   torsoX(p,P,cx,top,bot){p.r(cx-2,top,5,bot-top,'#fbf8f0');p.r(cx-2,top,2,2,'#d62828');p.r(cx+1,top,2,2,'#d62828');p.r(cx,top,1,2,'#8a1818');p.r(cx-4,top+4,1,1,'#d9b157');p.r(cx-4,top+7,1,1,'#d9b157');
    p.r(cx-6,bot-1,12,10,'#fbf8f0');p.r(cx-6,bot-1,12,1,'#d8d2c4');p.r(cx-6,bot+8,12,1,'#d8d2c4');p.r(cx+2,bot+1,1,7,'#e6e0d4');}},
  vip:{name:'CLIENTE VIP',hp:9999,team:'n',speed:.45,w:12,skin:'#f0c8a8',skinD:'#d0a080',sleeve:'#efe4f2',top:'#efe4f2',legU:'#2a2030',legL:'#2a2030',shoe:'#c21f5a',hand:'#f0c8a8',
