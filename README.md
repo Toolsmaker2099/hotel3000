@@ -1,7 +1,10 @@
 # Hôtel 3000
 
 Beat 'em up en pixel art dans le hall d'un grand hôtel des années 50.
-Mimi, gouvernante armée d'un pulvérisateur de R2, affronte des clients odieux, des grooms voyous, des valises roulantes et M. Edmond, le directeur.
+Mimi, gouvernante armée d'un pulvérisateur de R2, remet de l'ordre dans l'hôtel.
+
+- **Niveau 1, le hall** : clients odieux et touristes furieux à frapper, clients gentils à épargner (cœur vert), valises roulantes, boss M. Edmond, le directeur.
+- **Niveau 2, le couloir du 3e** : femmes de chambre rebelles qui sortent des chambres, chariots, poubelles et plateaux, clients en peignoir à épargner, boss Josiane, la doyenne aigrie et fainéante.
 
 ## Jouer
 
