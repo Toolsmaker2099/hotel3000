@@ -63,6 +63,13 @@ body.touch #stage{border:0;box-shadow:none;border-radius:0}
 }
 #tourne{display:none;position:fixed;inset:0;z-index:100;background:rgba(8,4,20,.94);align-items:center;justify-content:center;flex-direction:column;gap:22px;padding:24px;text-align:center;color:#f3ead8;touch-action:none}
 @media (orientation:portrait){body.touch:not(.tourneOk) #tourne{display:flex}}
+#lancer{display:none;position:fixed;inset:0;z-index:110;background:radial-gradient(ellipse at 50% 40%,#3a1650,#0b0714 70%);align-items:center;justify-content:center;flex-direction:column;gap:26px;padding:24px;text-align:center;touch-action:none;cursor:pointer}
+body.touch.aLancer #lancer{display:flex}
+#lancer h1{margin:0;font-size:28px;line-height:1.3;font-weight:normal;color:#ffd34d;text-shadow:0 3px 0 #7a2a4a,0 0 18px rgba(255,61,127,.6)}
+#lancer h1 span{color:#ff8ab3}
+#lancer .go{font-size:12px;color:#fff;animation:clig 1s steps(1) infinite}
+#lancer p{margin:0;font-size:8px;line-height:2;color:#a99cbf;max-width:320px}
+@keyframes clig{50%{opacity:0}}
 #tourne .tel{width:46px;height:78px;border:4px solid #ffd34d;border-radius:9px;position:relative;animation:tourneTel 2.4s ease-in-out infinite}
 #tourne .tel::after{content:"";position:absolute;left:50%;bottom:5px;width:10px;height:3px;margin-left:-5px;background:#ffd34d;border-radius:2px}
 @keyframes tourneTel{0%,25%{transform:rotate(0)}50%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
@@ -84,6 +91,7 @@ body.verrou #tourne #tourneForcer{display:inline-block}
  </div>
  <button id="bP" data-k="start">START</button>
 </div>
+<div id="lancer"><h1>HOTEL<br><span>3000</span></h1><div class="go">TOUCHE L'ÉCRAN POUR JOUER</div><p id="lancerNote">Le jeu passe en plein écran, à l'horizontale.</p></div>
 <div id="tourne"><div class="tel"></div><h2>TOURNE TON<br>TÉLÉPHONE</h2><p>Le jeu est bien plus grand à l'horizontale, et les commandes passent sur les côtés.</p><button type="button" id="tourneForcer">Passer à l'horizontale</button><button type="button" id="tourneOk">Jouer quand même</button></div>
 <div id="help">
  <span><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> bouger</span>
@@ -135,7 +143,14 @@ function readInput(){readPad();KN.forEach(k=>{K[k]=kb[k]||vt[k]||gp[k]?1:0;P[k]=
 // touch
 const isTouch=matchMedia('(pointer:coarse)').matches||('ontouchstart' in window&&navigator.maxTouchPoints>0);
 if(isTouch)document.body.classList.add('touch');
-addEventListener('touchstart',()=>{if(!document.body.classList.contains('touch')){document.body.classList.add('touch');fit();}audioInit();pleinEcran();},{passive:true});
+addEventListener('touchstart',()=>{if(!document.body.classList.contains('touch')){document.body.classList.add('touch');fit();}audioInit();},{passive:true});
+const autonome=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone===true;
+const peutPE=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
+function majLancer(){const t=document.body.classList.contains('touch'),pe=document.fullscreenElement||document.webkitFullscreenElement;document.body.classList.toggle('aLancer',t&&!autonome&&!pe&&!lancerVu);}
+let lancerVu=false;
+if(!peutPE){document.getElementById('lancerNote').textContent='Sur iPhone, pour le plein écran : bouton Partager, puis « Sur l\'écran d\'accueil ».';}
+document.getElementById('lancer').addEventListener('click',()=>{audioInit();pleinEcran();lancerVu=true;majLancer();});
+addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')pleinEcran();},{passive:true});
 function verrouPaysage(){try{const r=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');if(r&&r.catch)r.catch(()=>{});}catch(_){}}
 function pleinEcran(){if(!document.body.classList.contains('touch')||document.fullscreenElement||document.webkitFullscreenElement)return;const el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen;if(!f)return;
  try{const r=f.call(el,{navigationUI:'hide'});if(r&&r.then)r.then(verrouPaysage,()=>{});else verrouPaysage();}catch(_){}}
@@ -143,7 +158,7 @@ try{if(screen.orientation&&typeof screen.orientation.lock==='function'&&(documen
 try{if(sessionStorage.getItem('h3k_tourneOk'))document.body.classList.add('tourneOk');}catch(_){}
 document.getElementById('tourneForcer').addEventListener('click',pleinEcran);
 document.getElementById('tourneOk').addEventListener('click',()=>{document.body.classList.add('tourneOk');try{sessionStorage.setItem('h3k_tourneOk','1');}catch(_){}});
-document.addEventListener('fullscreenchange',()=>setTimeout(fit,60));addEventListener('orientationchange',()=>[0,120,350,800].forEach(d=>setTimeout(fit,d)));
+document.addEventListener('fullscreenchange',()=>{setTimeout(fit,60);if(!document.fullscreenElement&&peutPE){lancerVu=false;}majLancer();});document.addEventListener('webkitfullscreenchange',()=>{setTimeout(fit,60);majLancer();});addEventListener('orientationchange',()=>[0,120,350,800].forEach(d=>setTimeout(fit,d)));
 const joy=document.getElementById('joy'),stick=document.getElementById('stick');let joyId=null;
 function joyMove(e){const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const m=Math.hypot(dx,dy),mx=r.width*.36;if(m>mx){dx*=mx/m;dy*=mx/m;}
  stick.style.transform=`translate(${dx}px,${dy}px)`;const dz=12;vt.left=dx<-dz?1:0;vt.right=dx>dz?1:0;vt.up=dy<-dz?1:0;vt.down=dy>dz?1:0;}
@@ -159,7 +174,7 @@ const bS=document.getElementById('bS');
 function fit(){const t=document.body.classList.contains('touch'),port=innerHeight>innerWidth;
  const help=t?0:70,below=(t&&port)?300:0,m=t?0:16;const sc=Math.min((innerWidth-m)/960,(innerHeight-help-below-m)/540);
  cv.style.width=Math.floor(960*sc)+'px';cv.style.height=Math.floor(540*sc)+'px';}
-addEventListener('resize',fit);fit();
+addEventListener('resize',fit);fit();majLancer();
 
 // ============ AUDIO ============
 let AC=null,master,musG,sfxG,noiseBuf,muted=false;
