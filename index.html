@@ -714,7 +714,7 @@ const MAPL=[
  {n:'LE PARKING',fl:'-1',fn:'SOUS-SOL',lv:3,tx:'Rats, tire-au-flanc en pause clope et voitures garées. Boss : Dédé, le roi de la pause.'},
  {n:'LE HALL',fl:'0',fn:'REZ-DE-CHAUSSÉE',lv:0,tx:'Accueil, valises qui roulent et clients odieux. Boss : M. Edmond, le directeur.'},
  {n:'LE PETIT-DÉJEUNER',fl:'1',fn:'1ER ÉTAGE',lv:2,tx:'Pique-assiettes, oranges qui roulent et buffet dévasté. Boss : le Baron du buffet.'},
- {n:'LES SALONS DE SÉMINAIRE',fl:'2',fn:'2E ÉTAGE',lv:4,tx:'Consultants survoltés, chaises à roulettes et pause-café. Boss : le gourou du management.'},
+ {n:'LES SALONS DE SÉMINAIRE',btn:'LES SÉMINAIRES',fl:'2',fn:'2E ÉTAGE',lv:4,tx:'Consultants survoltés, chaises à roulettes et pause-café. Boss : le gourou du management.'},
  {n:'LE COULOIR DU 3E',fl:'3',fn:'3E ÉTAGE',lv:1,tx:'Femmes de chambre rebelles et chariots de linge lancés. Boss : Josiane, la doyenne aigrie.'}];
 const PK='h3k_prog2';
 function loadProg(){try{return JSON.parse(localStorage.getItem(PK))||{done:{}};}catch(e){return{done:{}};}}
@@ -1178,7 +1178,7 @@ function buildMap(){const c=MAPC.getContext('2d'),pn=new Pen(c,0,0,1,1);
  // plafond
  c.fillStyle='#2a1a12';c.fillRect(0,0,VW,10);for(let x=20;x<VW;x+=60){c.fillStyle='#ffe8b0';c.fillRect(x,7,20,2);}
  // platine en laiton
- const PX=196,PY=18,PW=96,PH=126;c.fillStyle='#3a2a10';c.fillRect(PX-3,PY-3,PW+6,PH+6);
+ const PX=196,PY=18,PW=96,PH=142;c.fillStyle='#3a2a10';c.fillRect(PX-3,PY-3,PW+6,PH+6);
  const gr=c.createLinearGradient(PX,0,PX+PW,0);gr.addColorStop(0,'#a8802e');gr.addColorStop(.35,'#f2d27a');gr.addColorStop(.6,'#d9b157');gr.addColorStop(1,'#8a6420');c.fillStyle=gr;c.fillRect(PX,PY,PW,PH);
  for(let y=PY;y<PY+PH;y+=2){c.fillStyle='rgba(255,255,255,.06)';c.fillRect(PX,y,PW,1);}
  c.fillStyle='#6a4a18';c.fillRect(PX+3,PY+3,PW-6,1);c.fillRect(PX+3,PY+PH-4,PW-6,1);c.fillRect(PX+3,PY+3,1,PH-6);c.fillRect(PX+PW-4,PY+3,1,PH-6);
@@ -1205,14 +1205,14 @@ function drawMap(){if(!mapBuilt){buildMap();mapBuilt=true;}const M=MAP;g.setTran
   const gr=X.createRadialGradient(bx-6,y-6,3,bx,y,21);if(lit){gr.addColorStop(0,'#fff6c8');gr.addColorStop(1,'#ffb000');}else{gr.addColorStop(0,'#f2e6c8');gr.addColorStop(1,'#a89878');}
   X.fillStyle=gr;X.beginPath();X.arc(bx,y,20,0,7);X.fill();if(lit){X.save();X.shadowColor='#ffb000';X.shadowBlur=24;X.strokeStyle='#ffe08a';X.lineWidth=3;X.stroke();X.restore();}
   T(L.fl,bx,y-8,16,lit?'#5a2a00':'#3a2a10','center',false);
-  T(L.n,bx+44,y-14,8,sel?'#1a0a00':'#3a2a10','left',false);T(bu?L.fn:'EN TRAVAUX',bx+44,y+4,8,bu?'#6a4a18':'#b02a1a','left',false);
+  T(L.btn||L.n,bx+44,y-14,8,sel?'#1a0a00':'#3a2a10','left',false);T(bu?L.fn:'EN TRAVAUX',bx+44,y+4,8,bu?'#6a4a18':'#b02a1a','left',false);
   if(prog.done[L.lv]!=null)T('NOTE '+prog.done[L.lv],bx+44,y+20,8,'#1d6e3a','left',false);}
  // panneau d'info
  const L=MAPL[M.sel];panel(24,440,540,86);T(L.n,40,456,16,'#ffd34d');wrapT2(L.tx,40,484,8,'#ffffff',508);
- if(!M.go&&tick%60<40)T(document.body.classList.contains('touch')?'HAUT/BAS : CHOISIR · COUP : MONTER':'HAUT/BAS : CHOISIR · ENTRÉE : MONTER',732,408,8,'#3a2a10','center',false);
+ if(!M.go&&tick%60<40)T(document.body.classList.contains('touch')?'HAUT/BAS · COUP : MONTER':'HAUT/BAS · ENTRÉE : MONTER',732,454,8,'#3a2a10','center',false);
  if(M.go){const k=Math.min(1,M.go/40),w=480*k;X.fillStyle='#b8bcc6';X.fillRect(0,0,w,540);X.fillRect(960-w,0,w,540);X.fillStyle='#9aa0ae';for(let y=20;y<540;y+=28){X.fillRect(w-440,y,420,12);X.fillRect(960-w+20,y,420,12);}X.fillStyle='#15121a';X.fillRect(w-4,0,4,540);X.fillRect(960-w,0,4,540);
   if(M.go>40){T('DING !',480,250,32,'#ffd34d','center');}}
- if(M.msgT>0){panel(580,440,356,86);T(M.msg,758,476,8,'#ffd34d','center');}}
+ if(M.msgT>0){panel(24,384,540,48);T(M.msg,294,404,8,'#ffd34d','center');}}
 function wrap2c(t,cx,y,sz,col,maxW){const words=t.split(' ');let line='',ly=y;const per=Math.floor(maxW/sz);for(const w of words){if((line+' '+w).trim().length>per){T(line.trim(),cx,ly,sz,col,'center');line=w;ly+=sz*2;}else line+=' '+w;}if(line.trim())T(line.trim(),cx,ly,sz,col,'center');}
 function wrapT2(t,x,y,sz,col,maxW){const words=t.split(' ');let line='',ly=y;const per=Math.floor(maxW/sz);for(const w of words){if((line+' '+w).trim().length>per){T(line.trim(),x,ly,sz,col);line=w;ly+=sz*2;}else line+=' '+w;}if(line.trim())T(line.trim(),x,ly,sz,col);}
 function wrapT(t,cx,y,sz,col,maxW){const words=t.split(' ');let line='',ly=y;const per=Math.floor(maxW/sz);for(const w of words){if((line+' '+w).trim().length>per){T(line.trim(),cx,ly,sz,col,'center');line=w;ly+=sz*2;}else line+=' '+w;}if(line.trim())T(line.trim(),cx,ly,sz,col,'center');}
